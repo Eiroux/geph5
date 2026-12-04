@@ -26,9 +26,6 @@ lto = "thin"
 panic = "abort"
 opt-level = 1
 
-[profile.dev.package.num-bigint-dig]
-opt-level = 3
-
 
 [profile.release-dbg]
 inherits = "dev"

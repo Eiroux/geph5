@@ -19,11 +19,13 @@ jobs:
 
     steps:
     - name: TelegramNotifier
-      uses: GokulDas027/TelegramBridge@master
       if: always()
-      with:
-        chat: ${{ secrets.chat }} # save your chat id at settings/secrets with name: chat
-        token: ${{ secrets.token }} # savethe bot token at settings/secrets with name: token
-        status: ${{ job.status }} # don't change
-        event: ${{ github.event_name }} # don't change
-        actor: ${{ github.actor }} # don't change
+      env:
+        JOB_STATUS: ${{ job.status }}
+        TELEGRAM_CHAT: ${{ secrets.chat }}
+        TELEGRAM_TOKEN: ${{ secrets.token }}
+      run: |
+        text=$(printf '%s · %s in %s by %s\n%s: %s/%s/issues/' "$JOB_STATUS" "$GITHUB_EVENT_NAME" "$GITHUB_REPOSITORY" "$GITHUB_ACTOR" "$GITHUB_WORKFLOW" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY")
+        curl --fail --silent --show-error --output /dev/null \
+          --data-urlencode "chat_id=$TELEGRAM_CHAT" --data-urlencode "text=$text" \
+          "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage"
