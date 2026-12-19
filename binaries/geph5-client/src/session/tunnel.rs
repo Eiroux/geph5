@@ -2,6 +2,7 @@ use anyctx::AnyCtx;
 use anyhow::Context;
 use geph5_misc_rpc::tunnel_command::{RichTunnelCommand, RichTunnelResponse, TunnelCommand};
 use geph5_rt::TimeoutExt;
+use sillad::Pipe as _;
 use std::{
     net::{IpAddr, SocketAddr},
     str::FromStr,
